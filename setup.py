@@ -1,17 +1,20 @@
-﻿from setuptools import setup
+﻿from setuptools import setup, find_packages
+from ilbuilder.version import __version__
 
 with open("README.md", "r", encoding="utf8") as fh:
     long_description = fh.read()
 
 setup(
     name='ilbuilder',
-    version='0.1.0',
-    packages=['ilbuilder'],
+    version=__version__,
+    packages=find_packages(),
     requires=[
         'colorama',
         'rushlib',
         'rushclis',
-        'rushdata'
+        'rushdata',
+        'rushrunning'
+        'pyinstaller'
     ],
     description='python builder',
     author='ndrzy',

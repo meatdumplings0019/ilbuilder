@@ -2,6 +2,10 @@
   <dictionary name="project">
     <words>
       <w>ilbuilder</w>
+      <w>noconfirm</w>
+      <w>noconsole</w>
+      <w>onedir</w>
+      <w>rushrunning</w>
     </words>
   </dictionary>
 </component>
