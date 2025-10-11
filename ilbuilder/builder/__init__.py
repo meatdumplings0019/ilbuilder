@@ -1,7 +1,7 @@
 ﻿from abc import ABC, abstractmethod
 from pathlib import Path
 
-from rushlib.file import FolderStream
+import shutil
 
 
 class Builder(ABC):
@@ -48,7 +48,7 @@ class Builder(ABC):
 
     @classmethod
     def clean(cls):
-        FolderStream(cls.base_output_dir()).delete()
-        FolderStream("dist").delete()
-        FolderStream("build").delete()
+        shutil.rmtree(cls.base_output_dir(), ignore_errors=True)
+        shutil.rmtree("build", ignore_errors=True)
+        shutil.rmtree("dist", ignore_errors=True)
         print("🧹已清理完成!\n")

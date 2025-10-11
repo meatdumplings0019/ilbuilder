@@ -11,7 +11,6 @@ setup(
     requires=[
         'colorama',
         'rushlib',
-        'rushclis',
         'rushdata',
         'rushrunning'
         'pyinstaller'
