@@ -51,3 +51,4 @@ class Builder(ABC):
         FolderStream(cls.base_output_dir()).delete()
         FolderStream("dist").delete()
         FolderStream("build").delete()
+        print("🧹已清理完成!\n")
