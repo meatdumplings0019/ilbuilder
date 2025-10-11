@@ -28,10 +28,6 @@ class IlBuilder(Builder):
         self._auto_run = True
 
     @property
-    def project_dir(self) -> Path:
-        return self.base_output_dir / self.name
-
-    @property
     def icon(self) -> Path:
         return self._icon
 
@@ -61,7 +57,7 @@ class IlBuilder(Builder):
 
     @staticmethod
     @abstractmethod
-    def from_data(root: str) -> 'IlBuilder':
+    def from_data(root: str) -> Optional['IlBuilder']:
         pass
 
     def set_script_path(self, path: Union[str, Path]) -> "IlBuilder":

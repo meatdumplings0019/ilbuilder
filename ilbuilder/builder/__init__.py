@@ -1,6 +1,8 @@
 ﻿from abc import ABC, abstractmethod
 from pathlib import Path
 
+from rushlib.file import FolderStream
+
 
 class Builder(ABC):
     def __init__(self, name: str):
@@ -15,9 +17,13 @@ class Builder(ABC):
     def venv(self) -> str:
         return self._venv
 
-    @property
-    def base_output_dir(self) -> Path:
+    @classmethod
+    def base_output_dir(cls) -> Path:
         return Path("ilbuilder-build")
+
+    @property
+    def project_dir(self) -> Path:
+        return self.base_output_dir() / self.name
 
     def set_name(self, name: str) -> "Builder":
         self._name = name
@@ -39,3 +45,9 @@ class Builder(ABC):
     @abstractmethod
     def build(self):
         pass
+
+    @classmethod
+    def clean(cls):
+        FolderStream(cls.base_output_dir()).delete()
+        FolderStream("dist").delete()
+        FolderStream("build").delete()

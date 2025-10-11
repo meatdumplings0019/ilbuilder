@@ -1,0 +1,6 @@
+{
+    "name": "ilbuilder-cli",
+    "main": "run.py",
+    "console": true,
+    "venv": ".venv"
+}

@@ -1,9 +1,13 @@
-﻿from ilbuilder_cli.build import TestBuilder
+﻿from ilbuilder_cli.build import IlBuilderTool
 
 
 def build(args):
-    name = getattr(args, "name")
-    script = getattr(args, "script")
+    name = getattr(args, "name", None)
 
-    b = TestBuilder(name, script)
+    if name:
+        script = getattr(args, "script", None)
+        b = IlBuilderTool(name, script)
+        b.build()
+
+    b = IlBuilderTool.from_data()
     b.build()
