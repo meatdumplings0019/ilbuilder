@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ilbuilder"
-version = "0.2.0"
+version = "0.3.0"
 description = "python builder"
 authors = [
     {name = "ndrzy", email = "dandan0019@outlook.com"}

@@ -1,9 +1,9 @@
-﻿import rushrunning
+﻿import rushlib.launch as launch
 
 from ilbuilder_cli import Cli
 
 
-@rushrunning.launch
+@launch.launch
 def run():
     cli = Cli()
     cli.run()
